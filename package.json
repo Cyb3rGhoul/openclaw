@@ -10,7 +10,6 @@
     "setup": "openclaw onboard"
   },
   "dependencies": {
-    "openclaw": "latest",
     "express": "^4.18.2",
     "node-cron": "^3.0.3",
     "axios": "^1.6.0",

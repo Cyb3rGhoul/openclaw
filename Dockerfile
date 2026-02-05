@@ -1,25 +1,28 @@
-# Use Node.js 22 (required for OpenClaw)
-FROM node:22-alpine
+# Use Node.js 22 (required for OpenClaw) - Using debian instead of alpine
+FROM node:22
 
 # Set working directory
 WORKDIR /app
 
 # Install system dependencies
-RUN apk add --no-cache \
+RUN apt-get update && apt-get install -y \
     python3 \
     make \
     g++ \
     git \
-    curl
+    curl \
+    cmake \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
 
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies
-RUN npm install
+# Install dependencies with legacy peer deps to avoid conflicts
+RUN npm install --legacy-peer-deps
 
-# Install OpenClaw globally
-RUN npm install -g openclaw
+# Install OpenClaw globally with legacy peer deps
+RUN npm install -g openclaw --legacy-peer-deps
 
 # Copy application code
 COPY . .
